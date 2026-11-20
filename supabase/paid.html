@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NestFinder payment</title>
+<body style="font-family:system-ui;text-align:center;padding:12vh 24px">
+<h2 id="t">Thanks!</h2><p id="m">You can close this tab and return to NestFinder.</p>
+<script>
+const q=new URLSearchParams(location.search), ok=q.get('status')==='success';
+document.getElementById('t').textContent = ok ? 'Payment received' : 'Payment cancelled';
+document.getElementById('m').textContent = (ok ? 'Reference '+q.get('ref')+'. ' : '') + 'You can close this tab and return to NestFinder.';
+</script>

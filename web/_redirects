@@ -1,0 +1,6 @@
+# Netlify: files in web/ are copied into build/web, so this ships with the app.
+# 1) The Stripe return page. Works with or without ".html" in the URL.
+/paid        /paid.html   200
+# 2) Anything else (a refresh on a deep link, a typed URL) loads the Flutter app
+#    instead of Netlify's "Page not found".
+/*           /index.html  200
