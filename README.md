@@ -360,6 +360,7 @@ Press `r` for hot reload and `R` for hot restart.
 ## 12. Building the APK
 
 ```powershell
+dart run flutter_launcher_icons
 flutter clean
 flutter build apk
 ```
