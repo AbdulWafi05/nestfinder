@@ -6,6 +6,7 @@ import 'auth_service.dart' show AuthException;
 import 'home_pages.dart' show toast;
 import 'profile_service.dart';
 import 'search_page.dart' show showPropertyDetails;
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -246,7 +247,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
       appBar: AppBar(title: Text(context.tr('fav_title'))),
       body: PageBody(
         child: _loading
-            ? const Center(child: CircularProgressIndicator())
+            ? const SkeletonList()
             : _error != null
             ? ErrorState(_error!, _load)
             : Column(

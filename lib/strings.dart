@@ -170,6 +170,11 @@ const Map<String, (String, String)> kText = {
   'marketplace': ('Marketplace', 'Pasaran'),
   'region_opt': ('Region (Optional)', 'Negeri (Pilihan)'),
   'city_opt': ('City (Optional)', 'Bandar (Pilihan)'),
+  'campus_field': ('My campus', 'Kampus saya'),
+  'campus_hint': (
+    'The map and distances in Search are centred on this campus.',
+    'Peta dan jarak dalam Carian dipusatkan pada kampus ini.',
+  ),
   'bio': ('Bio (Optional)', 'Bio (Pilihan)'),
   'bio_hint': (
     'Describe your bio (optional)',

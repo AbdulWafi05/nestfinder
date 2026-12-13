@@ -7,6 +7,7 @@ import 'auth_service.dart' show AuthException;
 import 'chat_service.dart';
 import 'home_pages.dart' show toast;
 import 'notification_service.dart';
+import 'skeleton.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
 import 'video_widgets.dart';
@@ -117,7 +118,7 @@ class _ConversationsPageState extends State<ConversationsPage> {
     appBar: AppBar(title: const Text('Messages'), centerTitle: true),
     body: PageBody(
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SkeletonList()
           : _error != null
           ? ErrorState(_error!, _load)
           : _items.isEmpty
@@ -376,7 +377,9 @@ class _ChatPageState extends State<ChatPage> {
                 : const SizedBox(
                     width: 220,
                     height: 140,
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Shimmer(
+                      child: Bone(width: 220, height: 140, radius: 12),
+                    ),
                   ),
             errorBuilder: (_, __, ___) => const SizedBox(
               width: 220,
@@ -501,7 +504,7 @@ class _ChatPageState extends State<ChatPage> {
           children: [
             Expanded(
               child: !_loaded
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const SkeletonChat()
                   : _error != null
                   ? Center(child: Text(_error!))
                   : reversed.isEmpty

@@ -11,6 +11,8 @@ class ProfileData {
   final String username, fullName, phone, address;
   // public details
   final String marketplace, region, city, bio;
+  // student's campus (profiles.campus) - the map centres on it
+  final String campus;
   // private details
   final String identityNo, gender;
   final DateTime? birthday;
@@ -27,6 +29,7 @@ class ProfileData {
     this.region = '',
     this.city = '',
     this.bio = '',
+    this.campus = '',
     this.identityNo = '',
     this.gender = '',
     this.birthday,
@@ -52,6 +55,7 @@ class ProfileData {
     region: _s(m, 'region'),
     city: _s(m, 'city'),
     bio: _s(m, 'bio'),
+    campus: _s(m, 'campus'),
     identityNo: _s(m, 'identity_no'),
     gender: _s(m, 'gender'),
     birthday:

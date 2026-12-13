@@ -10,13 +10,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import 'auth_service.dart' show AuthException;
+import 'campuses.dart';
 import 'profile_service.dart';
 import 'property_detail_page.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
 
-const _campus = LatLng(1.8530, 103.0860); // approximate UTHM position
+// Map centre / distance origin = the campus chosen in the student's profile
+// (UTHM until they choose one). See campuses.dart.
+LatLng get _campus => CampusState.current.point;
 const _sorts = ['Recommended', 'Newest', 'Lowest Price', 'Highest Price'];
 
 double? _km(Property p) =>
@@ -421,7 +425,7 @@ Future<SearchFilters?> _openFilter(
                                 ),
                             ],
                           ),
-                          label('Distance from campus (UTHM)'),
+                          label('Distance from campus (${CampusState.current.short})'),
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
@@ -613,12 +617,19 @@ class _SearchPageState extends State<SearchPage> {
   @override
   void initState() {
     super.initState();
+    CampusState.notifier.addListener(_onCampus);
+    CampusState.refresh();
     _loadRecent();
     _load();
   }
 
+  void _onCampus() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    CampusState.notifier.removeListener(_onCampus);
     _ctrl.dispose();
     super.dispose();
   }
@@ -711,10 +722,7 @@ class _SearchPageState extends State<SearchPage> {
   List<Widget> _content() {
     if (_loading) {
       return const [
-        Padding(
-          padding: EdgeInsets.all(48),
-          child: Center(child: CircularProgressIndicator()),
-        ),
+        SkeletonWideCards(count: 2, shrink: true, padding: EdgeInsets.zero),
       ];
     }
     if (_error != null) {
@@ -1019,6 +1027,8 @@ class _ResultsPageState extends State<ResultsPage> {
     super.initState();
     favVersion.addListener(_refreshFavs);
     _ctrl.addListener(_onText);
+    CampusState.notifier.addListener(_onText); // campus changed: redraw
+    CampusState.refresh();
     _refreshFavs();
   }
 
@@ -1035,6 +1045,7 @@ class _ResultsPageState extends State<ResultsPage> {
   @override
   void dispose() {
     favVersion.removeListener(_refreshFavs);
+    CampusState.notifier.removeListener(_onText);
     _ctrl.dispose();
     super.dispose();
   }
@@ -1201,6 +1212,7 @@ class _ResultsPageState extends State<ResultsPage> {
     return Stack(
       children: [
         FlutterMap(
+          key: ValueKey(CampusState.current.name), // rebuild if campus changes
           options: MapOptions(
             initialCenter: _campus,
             initialZoom: 14,
@@ -1221,15 +1233,15 @@ class _ResultsPageState extends State<ResultsPage> {
             ),
             MarkerLayer(
               markers: [
-                const Marker(
+                Marker(
                   point: _campus,
                   width: 40,
                   height: 40,
                   child: _MapPin(
                     icon: Icons.school_rounded,
                     size: 30,
-                    color: Color(0xFF2B4FCB),
-                    title: 'UTHM campus',
+                    color: const Color(0xFF2B4FCB),
+                    title: '${CampusState.current.name} campus',
                   ),
                 ),
                 for (final p in pinned)

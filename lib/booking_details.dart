@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'profile_service.dart';
 import 'rental_service.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -198,7 +199,18 @@ class _BookingDetailsState extends State<_BookingDetails> {
           if (_loadingCustomer)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 10),
-              child: LinearProgressIndicator(),
+              child: Shimmer(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Bone(width: 140, height: 12),
+                    SizedBox(height: 10),
+                    Bone(width: 200, height: 12),
+                    SizedBox(height: 10),
+                    Bone(width: 110, height: 12),
+                  ],
+                ),
+              ),
             )
           else if (cust == null)
             const _Row('Details', 'Not available')

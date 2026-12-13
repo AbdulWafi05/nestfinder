@@ -5,6 +5,7 @@ import 'auth_service.dart' show AuthException;
 import 'dialogs.dart';
 import 'home_pages.dart' show toast;
 import 'profile_service.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -228,7 +229,7 @@ class _AddressesPageState extends State<AddressesPage> {
         children: [
           Expanded(
             child: _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? const SkeletonList(thumb: false, count: 4)
                 : _error != null
                 ? ErrorState(_error!, _load)
                 : _items.isEmpty

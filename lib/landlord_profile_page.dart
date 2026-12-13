@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'profile_service.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -68,7 +69,7 @@ class _LandlordProfilePageState extends State<LandlordProfilePage> {
         future: _f,
         builder: (_, s) {
           if (s.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return const SkeletonProfile();
           }
           final d = s.data;
           final shown = (d?.businessName.trim().isNotEmpty ?? false)

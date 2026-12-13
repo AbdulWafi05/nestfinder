@@ -14,6 +14,7 @@ import 'lifestyle.dart';
 import 'profile_service.dart';
 import 'property_detail_page.dart';
 import 'rental_service.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -308,9 +309,10 @@ class _LandlordListingsPageState extends State<LandlordListingsPage> {
               ),
               const SizedBox(height: 16),
               if (_loading)
-                const Padding(
-                  padding: EdgeInsets.all(40),
-                  child: Center(child: CircularProgressIndicator()),
+                const SkeletonWideCards(
+                  count: 2,
+                  shrink: true,
+                  padding: EdgeInsets.zero,
                 )
               else if (_error != null)
                 ErrorState(_error!, () {
@@ -1049,7 +1051,7 @@ class _BookingsListState extends State<_BookingsList> {
       future: _f,
       builder: (_, s) {
         if (s.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
+          return const SkeletonList();
         }
         if (s.hasError) {
           return ListView(

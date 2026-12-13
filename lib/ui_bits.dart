@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'motion.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 
@@ -218,7 +219,24 @@ class PropertyThumb extends StatelessWidget {
       cacheWidth: 500, // decode small: full-size photos freeze the page
       filterQuality: FilterQuality.low,
       gaplessPlayback: true,
-      loadingBuilder: (_, child, p) => p == null ? child : placeholder,
+      // Shimmer while the photo downloads, then fade it in.
+      loadingBuilder:
+          (_, child, p) =>
+              p == null
+                  ? child
+                  : const Shimmer(
+                    child: Bone(width: double.infinity, height: null, radius: 0),
+                  ),
+      frameBuilder:
+          (_, child, frame, sync) =>
+              sync
+                  ? child
+                  : AnimatedOpacity(
+                    opacity: frame == null ? 0 : 1,
+                    duration: const Duration(milliseconds: 320),
+                    curve: Curves.easeOut,
+                    child: child,
+                  ),
       errorBuilder: (_, __, ___) => placeholder,
     );
   }

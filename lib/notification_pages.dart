@@ -6,6 +6,7 @@ import 'auth_service.dart' show AuthException;
 import 'home_pages.dart' show toast;
 import 'notification_service.dart';
 import 'push_service.dart';
+import 'skeleton.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
 
@@ -125,7 +126,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           ),
           Expanded(
             child: !_loaded
-                ? const Center(child: CircularProgressIndicator())
+                ? const SkeletonList()
                 : _error != null
                 ? Center(child: Text(_error!))
                 : _items.isEmpty
@@ -296,7 +297,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     appBar: AppBar(title: const Text('Notification settings')),
     body: PageBody(
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SkeletonList(thumb: false, count: 8)
           : _error != null
           ? ErrorState(_error!, _load)
           : ListView(

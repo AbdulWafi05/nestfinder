@@ -16,6 +16,7 @@ import 'rental_service.dart';
 import 'profile_pages.dart';
 import 'profile_service.dart';
 import 'search_page.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -175,7 +176,7 @@ Widget _tabIcon(IconData icon, ValueListenable<int>? badge) {
 
 BoxDecoration _cardDeco(BuildContext c) => BoxDecoration(
   color: c.card,
-  borderRadius: BorderRadius.circular(12),
+  borderRadius: BorderRadius.circular(kRadius),
   boxShadow: c.isDark ? null : kShadow,
   border: c.isDark ? Border.all(color: c.line) : null,
 );
@@ -578,9 +579,25 @@ class _CustomerFeedState extends State<_CustomerFeed> {
             ),
           ),
           if (_loading)
-            const Padding(
-              padding: EdgeInsets.all(48),
-              child: Center(child: CircularProgressIndicator()),
+            const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.fromLTRB(20, 20, 20, 12),
+                  child: Shimmer(
+                    child: Row(
+                      children: [
+                        Bone(width: 112, height: 96, radius: 16),
+                        SizedBox(width: 12),
+                        Bone(width: 112, height: 96, radius: 16),
+                        SizedBox(width: 12),
+                        Bone(width: 112, height: 96, radius: 16),
+                      ],
+                    ),
+                  ),
+                ),
+                SkeletonCards(count: 4, shrink: true),
+              ],
             )
           else if (_error != null)
             ErrorState(_error!, () {

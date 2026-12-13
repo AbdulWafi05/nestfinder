@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'auth_service.dart';
 import 'lifestyle.dart';
 import 'profile_service.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -58,7 +59,7 @@ class _HousematePrefsPageState extends State<HousematePrefsPage> {
     appBar: AppBar(title: const Text('Housemate preferences')),
     body: PageBody(
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SkeletonList(thumb: false, count: 6)
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
               children: [

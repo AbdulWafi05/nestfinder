@@ -9,6 +9,7 @@ import 'config.dart';
 import 'home_pages.dart';
 import 'notification_service.dart' show appMessenger, appNavKey;
 import 'settings.dart';
+import 'skeleton.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -65,7 +66,7 @@ class _StartGateState extends State<StartGate> {
     future: _user,
     builder: (_, s) {
       if (s.connectionState != ConnectionState.done) {
-        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+        return const SkeletonScreen();
       }
       final u = s.data;
       return u == null ? const LoginPage() : RoleHome(u);

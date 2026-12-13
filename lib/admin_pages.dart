@@ -9,6 +9,7 @@ import 'dialogs.dart' show noticeDialog;
 import 'home_pages.dart' show toast;
 import 'property_detail_page.dart';
 import 'rental_flow.dart' show confirmDialog;
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -220,7 +221,7 @@ class _AsyncListState<T> extends State<_AsyncList<T>> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator());
+    if (_loading) return const SkeletonList();
     if (_error != null) return ErrorState(_error!, _load);
     if (_items.isEmpty) return EmptyState(widget.emptyIcon, widget.emptyText);
     return RefreshIndicator(
@@ -354,7 +355,7 @@ class _AdminDashboardTabState extends State<AdminDashboardTab> {
       Expanded(
         child:
             _loading
-                ? const Center(child: CircularProgressIndicator())
+                ? const SkeletonList()
                 : _error != null
                 ? ErrorState(_error!, _load)
                 : RefreshIndicator(

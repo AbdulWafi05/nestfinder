@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'address_pages.dart';
 import 'auth_pages.dart';
 import 'auth_service.dart';
+import 'campuses.dart';
 import 'dialogs.dart';
 import 'favorites_page.dart';
 import 'history_page.dart';
@@ -16,6 +17,7 @@ import 'notification_service.dart' show LiveHub;
 import 'payment_pages.dart';
 import 'profile_service.dart';
 import 'settings.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -873,6 +875,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final _city = TextEditingController();
   final _bio = TextEditingController();
   String? _region;
+  String? _campus; // campus name (profiles.campus), students only
   // business details (landlord)
   final _bizName = TextEditingController();
   final _bizReg = TextEditingController();
@@ -923,6 +926,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       _city.text = p.city;
       _bio.text = p.bio;
       _region = kMyRegions.contains(p.region) ? p.region : null;
+      _campus = campusByName(p.campus)?.name;
       _bizName.text = p.businessName;
       _bizReg.text = p.businessRegNo;
       _bizPhone.text = p.businessPhone;
@@ -983,6 +987,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         'region': _region ?? '',
         'city': clean(_city.text),
         'bio': clean(_bio.text),
+        if (!_biz) 'campus': _campus ?? '',
         'identity_no': clean(_identity.text),
         'address': clean(_home.text),
         'phone': phone,
@@ -998,6 +1003,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           'operating_hours': _hours,
         },
       });
+      if (!_biz) CampusState.set(campusByName(_campus)); // map updates at once
       if (!mounted) return;
       _dirty = false;
       toast(context, context.tr('profile_saved'));
@@ -1133,7 +1139,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     appBar: AppBar(title: Text(context.tr('edit_profile'))),
     body: PageBody(
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SkeletonForm(fields: 7)
           : Column(
               children: [
                 Expanded(
@@ -1204,6 +1210,31 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             decoration: InputDecoration(
  counterText: '',labelText: context.tr('city_opt')),
                           ),
+                          if (!_biz) ...[
+                            _gap(),
+                            DropdownButtonFormField<String>(
+                              // ignore: deprecated_member_use
+                              value: _campus,
+                              isExpanded: true,
+                              decoration: InputDecoration(
+                                labelText: context.tr('campus_field'),
+                                helperText: context.tr('campus_hint'),
+                                helperMaxLines: 2,
+                              ),
+                              items: [
+                                for (final c in kCampuses)
+                                  DropdownMenuItem(
+                                    value: c.name,
+                                    child: Text(c.name),
+                                  ),
+                              ],
+                              onChanged: (v) => setState(() => _campus = v),
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
+                            ),
+                          ],
                           _gap(),
                           TextFormField(
                             controller: _bio,

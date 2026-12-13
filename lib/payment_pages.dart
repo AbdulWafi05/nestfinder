@@ -5,6 +5,7 @@ import 'config.dart';
 import 'home_pages.dart' show toast;
 import 'payment_service.dart';
 import 'rental_flow.dart' show confirmDialog;
+import 'skeleton.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
 
@@ -190,7 +191,7 @@ class _PaymentSettingsPageState extends State<PaymentSettingsPage> {
     appBar: AppBar(title: const Text('Payment methods')),
     body: PageBody(
       child: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SkeletonList(count: 4)
           : _error != null
           ? ErrorState(_error!, () {
               setState(() {

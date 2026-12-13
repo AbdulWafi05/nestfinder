@@ -11,6 +11,7 @@ import 'home_pages.dart' show toast;
 import 'profile_service.dart';
 import 'rental_flow.dart' show PaymentWaitDialog;
 import 'rental_service.dart';
+import 'skeleton.dart';
 import 'strings.dart';
 import 'theme.dart';
 import 'ui_bits.dart';
@@ -609,7 +610,7 @@ class _HistoryPageState extends State<HistoryPage> {
       ),
       body: PageBody(
         child: _loading
-            ? const Center(child: CircularProgressIndicator())
+            ? const SkeletonList()
             : _error != null
             ? ErrorState(_error!, _load)
             : Column(
@@ -988,8 +989,17 @@ class _RebookSheetState extends State<_RebookSheet> {
             const SizedBox(height: 14),
             if (_loading)
               const Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator()),
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Shimmer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Bone(width: 160, height: 12),
+                      SizedBox(height: 10),
+                      Bone(width: double.infinity, height: 44, radius: 12),
+                    ],
+                  ),
+                ),
               )
             else if (p == null || !p.available)
               Padding(
